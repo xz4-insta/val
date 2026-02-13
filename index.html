@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Monika ji 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.card {
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.2);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    color: white;
+    width: 360px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Glowing Name */
+.name {
+    font-size: 32px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #fff, #ffd6e0, #fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+h1 {
+    margin: 10px 0;
+}
+
+p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+button {
+    margin: 10px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.openBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+.openBtn:hover {
+    transform: scale(1.1);
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background: #444;
+    color: white;
+    position: absolute;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="intro">
+    <div class="name">Monika ji 💖</div>
+    <p>Something special is waiting for you...</p>
+    <button class="openBtn" onclick="start()">Open This 💞</button>
+</div>
+
+<div class="card hidden" id="proposal">
+    <div class="name">Monika ji 💘</div>
+    <h1>Will You Be My Valentine?</h1>
+    <div style="position:relative;height:80px;">
+        <button class="yes" onclick="celebrate()">Yes 💕</button>
+        <button class="no" id="noBtn">No 😅</button>
+    </div>
+</div>
+
+<div class="card hidden" id="final">
+    <div class="name">Monika ji 💖</div>
+    <h1>You Said YESSSS 😍</h1>
+    <p>You just made my world brighter ✨</p>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8e4a2a44d.mp3?filename=romantic-background-11298.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function start(){
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("proposal").classList.remove("hidden");
+    document.getElementById("music").play();
+    startHearts();
+}
+
+const noBtn = document.getElementById("noBtn");
+noBtn.style.left = "150px";
+
+noBtn.addEventListener("mouseover", ()=>{
+    const maxX = 250;
+    const maxY = 50;
+    noBtn.style.left = Math.random()*maxX + "px";
+    noBtn.style.top = Math.random()*maxY + "px";
+});
+
+function celebrate(){
+    document.getElementById("proposal").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+    startConfetti();
+}
+
+/* Floating Hearts */
+function startHearts(){
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(Math.random()*3+3)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    },400);
+}
+
+/* Confetti */
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let confetti=[];
+
+function startConfetti(){
+    for(let i=0;i<150;i++){
+        confetti.push({
+            x:Math.random()*canvas.width,
+            y:Math.random()*canvas.height,
+            size:8,
+            speed:Math.random()*3+2,
+            color:`hsl(${Math.random()*360},100%,50%)`
+        });
+    }
+    animateConfetti();
+}
+
+function animateConfetti(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confetti.forEach(p=>{
+        ctx.fillStyle=p.color;
+        ctx.fillRect(p.x,p.y,p.size,p.size);
+        p.y+=p.speed;
+        if(p.y>canvas.height){
+            p.y=0;
+            p.x=Math.random()*canvas.width;
+        }
+    });
+    requestAnimationFrame(animateConfetti);
+}
+
+window.addEventListener("resize", ()=>{
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+});
+
+</script>
+
+</body>
+</html>
