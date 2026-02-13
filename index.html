@@ -42,7 +42,6 @@ body {
     to {opacity: 1; transform: translateY(0);}
 }
 
-/* Glowing Name */
 .name {
     font-size: 32px;
     font-weight: bold;
@@ -55,15 +54,6 @@ body {
 
 @keyframes shine {
     to { background-position: 200% center; }
-}
-
-h1 {
-    margin: 10px 0;
-}
-
-p {
-    font-size: 14px;
-    opacity: 0.9;
 }
 
 button {
@@ -93,14 +83,32 @@ button {
 .no {
     background: #444;
     color: white;
+    position: fixed;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+/* Spider legs */
+.no::before,
+.no::after {
+    content: "🕷️";
     position: absolute;
+    font-size: 18px;
+    top: -15px;
+    animation: wiggle 0.5s infinite alternate;
 }
 
-.hidden {
-    display: none;
+.no::before { left: -20px; }
+.no::after { right: -20px; }
+
+@keyframes wiggle {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(10deg); }
 }
 
-/* Floating Hearts */
+.hidden { display: none; }
+
+/* Floating hearts */
 .heart {
     position: fixed;
     bottom: -10px;
@@ -134,17 +142,16 @@ canvas {
 
 <div class="card hidden" id="proposal">
     <div class="name">Monika ji 💘</div>
-    <h1>Will You Be My Valentine?</h1>
-    <div style="position:relative;height:80px;">
-        <button class="yes" onclick="celebrate()">Yes 💕</button>
-        <button class="no" id="noBtn">No 😅</button>
-    </div>
+    <h2>Will You Be My Valentine?</h2>
+    <button class="yes" onclick="celebrate()">Yes 💕</button>
+    <button class="no" id="noBtn">No 😅</button>
 </div>
 
 <div class="card hidden" id="final">
     <div class="name">Monika ji 💖</div>
-    <h1>You Said YESSSS 😍</h1>
-    <p>You just made my world brighter ✨</p>
+    <h2>You Said YESSSS 😍</h2>
+    <p>You just made my world brighter ✨  
+      <br> I LOVE YOU mera kuchu-puchu😘</br></p>
 </div>
 
 <canvas id="confetti"></canvas>
@@ -160,17 +167,8 @@ function start(){
     document.getElementById("proposal").classList.remove("hidden");
     document.getElementById("music").play();
     startHearts();
+    moveNoButton();
 }
-
-const noBtn = document.getElementById("noBtn");
-noBtn.style.left = "150px";
-
-noBtn.addEventListener("mouseover", ()=>{
-    const maxX = 250;
-    const maxY = 50;
-    noBtn.style.left = Math.random()*maxX + "px";
-    noBtn.style.top = Math.random()*maxY + "px";
-});
 
 function celebrate(){
     document.getElementById("proposal").classList.add("hidden");
@@ -178,7 +176,24 @@ function celebrate(){
     startConfetti();
 }
 
-/* Floating Hearts */
+const noBtn = document.getElementById("noBtn");
+
+function moveNoButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+/* Continuous movement */
+setInterval(moveNoButton, 800);
+
+/* Mobile tap escape */
+noBtn.addEventListener("touchstart", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+/* Floating hearts */
 function startHearts(){
     setInterval(()=>{
         const heart=document.createElement("div");
